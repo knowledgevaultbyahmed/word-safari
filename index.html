@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مغامرة الكلمات | Word Safari — لعبة إنجليزية مجانية للأطفال</title>
+<meta name="description" content="لعبة مجانية لتعليم الإنجليزية للأطفال 6-10 سنوات: استمع، اختر الصورة الصحيحة، واجمع النجوم. من Knowledge Vault by Ahmed Sadig">
+<style>
+:root{--navy:#0b1f3a;--navy2:#12315c;--gold:#d4a94e;--cream:#fff8ec;--turq:#2bb3a3;--ink:#17233b;--mut:#5b6b84;--good:#1d9e75;--bad:#e05252}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#1d4e89 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:var(--ink);min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:12px;color:#fff;padding:8px 2px 18px}
+.logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(145deg,var(--gold),#f0cd82);display:grid;place-items:center;font-size:26px;flex:none}
+header b{font-size:15px;letter-spacing:.2px}header small{display:block;color:#bcd0ec;font-size:12.5px;margin-top:2px}
+.card{background:var(--cream);border-radius:24px;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+h1{margin:0 0 6px;font-size:clamp(28px,6vw,42px);color:var(--navy)}
+h1 .en{color:var(--turq)}
+.sub{color:var(--mut);font-size:16.5px;line-height:1.7;margin:0 0 18px}
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 20px}
+.cat{border:2px solid #e4d9c3;background:#fff;border-radius:999px;padding:10px 18px;font-size:16px;cursor:pointer;font-family:inherit}
+.cat.on{border-color:var(--gold);background:#fdf1d7;font-weight:700}
+.big{display:block;width:100%;border:0;border-radius:16px;padding:17px;font-size:20px;font-weight:800;cursor:pointer;font-family:inherit;background:linear-gradient(145deg,var(--gold),#e9c26f);color:var(--navy)}
+.big:active{transform:scale(.99)}
+.hud{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:15px;margin-bottom:8px}
+.bar{height:10px;background:#eee2cb;border-radius:99px;overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--turq),var(--gold));width:0;transition:width .35s}
+.q{text-align:center}
+.listen{border:0;background:var(--navy);color:#fff;border-radius:999px;padding:13px 26px;font-size:18px;cursor:pointer;font-family:inherit}
+.word{font-size:clamp(34px,8vw,54px);font-weight:900;color:var(--navy);direction:ltr;margin:14px 0 2px}
+.mean{color:var(--mut);font-size:17px;min-height:24px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+@media(min-width:640px){.opts{grid-template-columns:repeat(4,1fr)}}
+.opt{background:#fff;border:3px solid #e8ddc8;border-radius:20px;padding:22px 6px 14px;cursor:pointer;font-family:inherit;transition:transform .12s}
+.opt:hover{transform:translateY(-3px)}
+.opt .pic{font-size:56px;line-height:1.15}
+.opt .lab{font-size:15px;color:var(--mut);direction:ltr;margin-top:6px;min-height:19px}
+.opt.right{border-color:var(--good);background:#e7f7f0}
+.opt.wrong{border-color:var(--bad);background:#fdecec;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(5px)}75%{transform:translateX(-5px)}}
+.feed{text-align:center;font-size:19px;font-weight:700;min-height:30px;margin-top:18px}
+.stars{font-size:52px;text-align:center;letter-spacing:6px;margin:10px 0}
+.score{text-align:center;font-size:21px;line-height:1.8}
+.cta{margin-top:22px;background:#fff;border:2px dashed var(--gold);border-radius:18px;padding:18px;text-align:center;line-height:1.8}
+.cta a{display:inline-block;margin-top:8px;background:var(--turq);color:#fff;text-decoration:none;font-weight:800;border-radius:12px;padding:13px 24px;font-size:17px}
+.ghost{display:block;width:100%;margin-top:12px;border:2px solid #e4d9c3;background:transparent;border-radius:14px;padding:13px;font-size:16px;cursor:pointer;font-family:inherit;color:var(--navy)}
+footer{color:#9db6d8;text-align:center;font-size:13px;margin-top:20px;line-height:1.9}
+footer a{color:var(--gold)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">🔑</div><div><b>Knowledge Vault by Ahmed Sadig</b><small>ألعاب وأدوات مجانية بالعربية والإنجليزية</small></div></header>
+
+<section class="card" id="home">
+<h1>مغامرة الكلمات <span class="en">Word Safari</span> 🦁</h1>
+<p class="sub">لعبة إنجليزية مجانية للأطفال من 6 إلى 10 سنوات. استمع إلى الكلمة، اختر الصورة الصحيحة، واجمع النجوم. عشر جولات سريعة، بلا تسجيل وبلا إعلانات.</p>
+<p style="font-weight:700;margin:0">اختر مجموعة الكلمات:</p>
+<div class="cats" id="cats"></div>
+<button class="big" id="start">▶ ابدأ اللعب</button>
+<div class="cta">أعجبتك اللعبة؟ كتابنا <b>Speak English at Home</b> فيه خطة 28 يوماً كاملة ليتكلم طفلك الإنجليزية في البيت، يوماً بيوم مع الألعاب والحوارات.
+<br><a href="https://billixi.com/store/sellers/knowledge-vault-books" target="_blank" rel="noopener">زر متجر Knowledge Vault</a></div>
+</section>
+
+<section class="card hide" id="game">
+<div class="hud"><span id="round"></span><span id="points"></span></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="q">
+<button class="listen" id="listen">🔊 استمع إلى الكلمة</button>
+<div class="word" id="word"></div>
+<div class="mean" id="mean"></div>
+</div>
+<div class="opts" id="opts"></div>
+<div class="feed" id="feed"></div>
+</section>
+
+<section class="card hide" id="end">
+<h1 style="text-align:center">أحسنت يا بطل! 🏆</h1>
+<div class="stars" id="stars"></div>
+<p class="score" id="score"></p>
+<button class="big" id="again">العب مرة أخرى</button>
+<div class="cta">هذه عيّنة مجانية صغيرة. الخطة الكاملة 28 يوماً في كتاب <b>Speak English at Home</b> على متجرنا، مع أداة تتبّع تفاعلية وشهادة لطفلك.
+<br><a href="https://billixi.com/store/sellers/knowledge-vault-books" target="_blank" rel="noopener">احصل على الكتاب من المتجر</a></div>
+</section>
+
+<footer>Knowledge Vault by Ahmed Sadig — كتب وألعاب وأدوات عملية بالعربية والإنجليزية<br>
+<a href="https://billixi.com/store/sellers/knowledge-vault-books" target="_blank" rel="noopener">متجرنا على Billixi</a></footer>
+</div>
+
+<script>
+const DATA={
+"🐾 الحيوانات":[["cat","قطة","🐱"],["dog","كلب","🐶"],["lion","أسد","🦁"],["elephant","فيل","🐘"],["bird","طائر","🐦"],["fish","سمكة","🐠"],["horse","حصان","🐴"],["rabbit","أرنب","🐰"],["monkey","قرد","🐵"],["bear","دب","🐻"]],
+"🍎 الطعام":[["apple","تفاحة","🍎"],["banana","موزة","🍌"],["bread","خبز","🍞"],["milk","حليب","🥛"],["egg","بيضة","🥚"],["cheese","جبن","🧀"],["orange","برتقالة","🍊"],["cake","كعكة","🍰"],["rice","أرز","🍚"],["honey","عسل","🍯"]],
+"🎨 الألوان والأشياء":[["red","أحمر","🔴"],["blue","أزرق","🔵"],["green","أخضر","🟢"],["sun","شمس","☀️"],["moon","قمر","🌙"],["star","نجمة","⭐"],["book","كتاب","📖"],["ball","كرة","⚽"],["car","سيارة","🚗"],["house","بيت","🏠"]]
+};
+const $=id=>document.getElementById(id);
+let cat=Object.keys(DATA)[0],queue=[],round=0,score=0,lock=false,cur=null;
+Object.keys(DATA).forEach((k,i)=>{const b=document.createElement("button");b.className="cat"+(i?"":" on");b.textContent=k;
+b.onclick=()=>{cat=k;document.querySelectorAll(".cat").forEach(x=>x.classList.remove("on"));b.classList.add("on")};$("cats").appendChild(b)});
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function speak(w){try{const u=new SpeechSynthesisUtterance(w);u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function show(id){["home","game","end"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+function start(){queue=shuffle(DATA[cat].slice());round=0;score=0;show("game");next()}
+function next(){
+ if(round>=10)return finish();
+ cur=queue[round];lock=false;
+ $("round").textContent="الجولة "+(round+1)+" من 10";
+ $("points").textContent="⭐ "+score;
+ $("prog").style.width=(round*10)+"%";
+ $("word").textContent=cur[0];$("mean").textContent="";$("feed").textContent="";
+ const wrong=shuffle(DATA[cat].filter(x=>x!==cur)).slice(0,3);
+ $("opts").innerHTML="";
+ shuffle([cur,...wrong]).forEach(o=>{
+  const b=document.createElement("button");b.className="opt";
+  b.innerHTML='<div class="pic">'+o[2]+'</div><div class="lab"></div>';
+  b.onclick=()=>pick(b,o);$("opts").appendChild(b)});
+ setTimeout(()=>speak(cur[0]),350);
+}
+function pick(b,o){
+ if(lock)return;
+ if(o===cur){lock=true;score++;b.classList.add("right");
+  b.querySelector(".lab").textContent=o[0];
+  $("mean").textContent=cur[0]+" = "+cur[1];
+  $("feed").textContent="✅ صحيح! أحسنت";$("feed").style.color="var(--good)";
+  $("points").textContent="⭐ "+score;speak(cur[0]);
+  setTimeout(()=>{round++;next()},1300);
+ }else{b.classList.add("wrong");$("feed").textContent="حاول مرة أخرى 💪";$("feed").style.color="var(--bad)";speak(cur[0])}
+}
+function finish(){
+ show("end");$("prog").style.width="100%";
+ $("stars").textContent=score>=9?"⭐⭐⭐":score>=6?"⭐⭐☆":"⭐☆☆";
+ $("score").innerHTML="نتيجتك: <b>"+score+" من 10</b><br>"+(score>=9?"ممتاز! طفلك جاهز لمستوى أعلى.":score>=6?"جيد جداً! قليل من التدريب ويتقنها.":"بداية جميلة، العب مرة أخرى وستتحسن.");
+}
+$("start").onclick=start;$("again").onclick=()=>show("home");
+$("listen").onclick=()=>cur&&speak(cur[0]);
+</script>
+</body>
+</html>
